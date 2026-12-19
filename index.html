@@ -443,6 +443,45 @@ setTimeout(()=>{
 },1500);
 </script>
 <!-- END ADD ONLY -->
+  <!-- ADD ONLY - FIX ORDER TO GO TO REAL SELLER - DO NOT DELETE ANYTHING -->
+<script>
+// FIX: Order now goes to the REAL seller, not always Lutendo!
+let currentSeller='Tsweli';
+let currentSellerWA='27620434785'; // <- CHANGE THIS TO TSWELI'S REAL WHATSAPP NUMBER!
+
+function openOrderFIXED(product,price,seller,sellerWA){
+  currentProduct=product; currentPrice=price;
+  currentSeller=seller||'Tsweli';
+  currentSellerWA=sellerWA||'27620434785';
+  document.getElementById('orderProductName').innerText=product;
+  document.getElementById('orderProductPrice').innerText=price+' • From '+currentSeller+'\'s Store';
+  document.getElementById('custMsg').value='Hey '+currentSeller+', I saw this '+product+' ('+price+') on your store and can I order! ❤️';
+  document.getElementById('orderModal').style.display='flex';
+}
+// Replace old openOrder with fixed one
+openOrder = openOrderFIXED;
+
+function sendOrder(){
+  let name=document.getElementById('custName').value||'Customer';
+  let msg=document.getElementById('custMsg').value;
+  let full='Hi '+currentSeller+'! 👋%0A%0AMy name is '+encodeURIComponent(name)+'%0A%0A'+encodeURIComponent(msg)+'%0A%0AProduct: '+encodeURIComponent(currentProduct)+'%0A Price: '+encodeURIComponent(currentPrice)+'%0A Store: '+encodeURIComponent(currentSeller)+'\'s Store';
+  window.open('https://wa.me/'+currentSellerWA+'?text='+full,'_blank');
+  closeOrder();
+}
+// Re-connect Tsweli store buttons with correct seller name
+setTimeout(()=>{
+  document.querySelectorAll('#page-store-tsweli .btn').forEach(btn=>{
+    let card=btn.closest('div');
+    let title=card.querySelector('b') ? card.querySelector('b').innerText : 'Cake';
+    btn.onclick=(e)=>{e.preventDefault();openOrder(title,'From R750','Tsweli','27620434785');};
+  });
+  // Vuvu store - change to Vuvu's number
+  document.querySelectorAll('#page-store-vuvu .btn').forEach(btn=>{
+    btn.onclick=(e)=>{e.preventDefault();openOrder('Vuvu Achaar 1KG','R70','Vuvu','27671538775');};
+  });
+},1500);
+</script>
+<!-- END ADD ONLY -->
 </body></html>
 <!-- ADD ONLY - FAVOURITES + DELIVERY - DO NOT DELETE ANYTHING ABOVE -->
 <style>
