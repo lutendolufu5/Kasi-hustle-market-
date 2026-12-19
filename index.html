@@ -1,65 +1,79 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kasi Hustle Market</title>
+<title>Kasi Hustle Market - Give Your Hustle A Store</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial;background:#111;color:#fff;padding-bottom:80px}
-header{background:#FFD400;padding:18px 15px;text-align:center;color:#000}
-header h1{margin:0;font-size:30px}header p{margin:5px 0 0;font-size:14px}
-.search{padding:15px;display:flex;gap:8px}.search input{flex:1;padding:14px;border-radius:12px;border:0;font-size:16px}.search button{background:#25D366;color:#fff;border:0;padding:0 18px;border-radius:12px;font-weight:bold}
-.cats{display:flex;gap:8px;padding:0 15px 15px;overflow-x:auto}.cats span{background:#222;padding:10px 18px;border-radius:20px;white-space:nowrap}.cats span:first-child{background:#FFD400;color:#000;font-weight:bold}
-.badge{background:#fff;color:#000;padding:10px;text-align:center;font-weight:900;margin:0 15px 15px;border-radius:12px}
-h2{padding:0 15px}h2 span{color:#FFD400}
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial;background:#111;color:#fff;padding-bottom:90px}
+header{background:#000;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:3px solid #FF6B00}
+header b{font-size:22px}header b span{color:#FF6B00}
+header a{background:#FF6B00;color:#fff;padding:9px 16px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:13px}
+.hero{background:linear-gradient(135deg,#000,#2B1200);padding:30px 20px 25px;text-align:center;border-bottom:3px solid #FF6B00}
+.hero h1{margin:0;font-size:38px;line-height:1.1}.hero h1 span{color:#FF6B00;font-style:italic}
+.hero p{font-size:16px;margin:14px 0;color:#ccc;line-height:1.5}
+.hero-btn{background:#FF6B00;color:#fff;padding:15px 26px;border-radius:30px;display:inline-block;font-weight:900;text-decoration:none;font-size:16px}
+.hero small{display:block;margin-top:10px;color:#999}
+.trust{display:flex;justify-content:center;gap:18px;padding:14px;background:#1a1a1a;font-size:13px;font-weight:bold}
+.trust span{color:#FFD166}
+.search{padding:15px;display:flex;gap:8px}.search input{flex:1;padding:14px;border-radius:12px;border:1px solid #333;background:#1a1a1a;color:#fff;font-size:16px}.search button{background:#FF6B00;color:#fff;border:0;padding:0 18px;border-radius:12px;font-weight:bold}
+.cats{display:flex;gap:8px;padding:0 15px 15px;overflow-x:auto}.cats button{background:#1a1a1a;color:#fff;border:1px solid #333;padding:10px 18px;border-radius:20px;white-space:nowrap}.cats button.active{background:#FF6B00;color:#fff;font-weight:bold}
+.badge{background:#FF6B00;color:#fff;padding:12px;text-align:center;font-weight:900;margin:0 15px 15px;border-radius:12px}
+h2{padding:0 15px;font-size:22px}h2 span{color:#FF6B00}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 15px 20px}
-.card{background:#1a1a1a;border-radius:20px;overflow:hidden;border:1px solid #333}
-.card img{width:100%;height:170px;object-fit:cover;display:block}
-.card-body{padding:13px}.card-body h3{margin:0 0 4px;font-size:16px}.card-body p{margin:3px 0;color:#aaa;font-size:13px}
-.price{color:#FFD400!important;font-weight:900!important;font-size:20px!important}
+.card{background:#fff;color:#111;border-radius:20px;overflow:hidden}
+.card img{width:100%;height:170px;object-fit:cover}
+.card-body{padding:13px}.card-body h3{margin:0 0 4px;font-size:16px}.card-body p{margin:3px 0;color:#777;font-size:13px}
+.price{color:#E65100!important;font-weight:900!important;font-size:20px!important}
 .btn{background:#25D366;color:#fff;border:none;padding:11px;width:100%;border-radius:12px;font-weight:bold;margin-top:8px}
-.btn2{background:#FFD400;color:#000;border:none;padding:11px;width:100%;border-radius:12px;font-weight:900;margin-top:8px}
-.how{background:#1a1a1a;margin:0 15px 20px;padding:18px;border-radius:20px}.how h3{color:#FFD400;margin:0 0 10px}.how p{color:#ccc;font-size:14px;margin:6px 0}
-.sell{background:linear-gradient(135deg,#FF9D00,#FF5722);padding:22px;text-align:center;margin:0 15px 20px;border-radius:20px}.sell h2{padding:0}.sell-btn{background:#fff;color:#E65100;padding:14px;border-radius:25px;font-weight:900;display:block;text-decoration:none}
-.float{position:fixed;bottom:15px;left:15px;right:15px;background:#25D366;color:#fff;text-align:center;padding:15px;border-radius:30px;font-weight:900;text-decoration:none;z-index:99}
+.btn2{background:#111;color:#fff;border:none;padding:11px;width:100%;border-radius:12px;font-weight:900;margin-top:8px}
+.features{padding:0 15px 20px}.feat{background:#1a1a1a;border:1px solid #333;border-radius:18px;padding:16px;margin-bottom:12px;display:flex;gap:12px}.feat b{font-size:30px}.feat h3{margin:0;font-size:17px;color:#fff}.feat p{margin:4px 0 0;color:#aaa;font-size:14px;line-height:1.4}
+.pay{background:#1a1a1a;margin:0 15px 20px;padding:18px;border-radius:18px;border:1px solid #333;text-align:center}.pay h3{margin:0 0 8px}.pay p{color:#aaa;font-size:14px}.pay b{background:#222;padding:7px 12px;border-radius:10px;display:inline-block;margin:4px;font-size:13px;color:#FFD166}
+.how{background:#000;margin:0 15px 20px;padding:20px;border-radius:20px;border:1px solid #333}.how h3{color:#FF6B00;margin:0 0 10px}.how p{color:#ccc;font-size:14px;margin:7px 0}
+.sell{background:linear-gradient(135deg,#FF6B00,#FF2D55);padding:22px;text-align:center;margin:0 15px 20px;border-radius:20px}.sell h2{padding:0;color:#fff}.sell-btn{background:#fff;color:#E65100;padding:14px;border-radius:25px;font-weight:900;display:block;text-decoration:none}
+.cartbar{position:fixed;bottom:15px;left:15px;right:15px;background:#FF6B00;color:#fff;text-align:center;padding:14px;border-radius:30px;font-weight:900;z-index:99;display:flex;justify-content:space-between;align-items:center}.cartbar button{background:#fff;color:#000;border:0;padding:8px 16px;border-radius:20px;font-weight:900}
 footer{text-align:center;color:#888;padding:20px;font-size:13px}
 </style></head><body>
-<header><h1>👑 KASI HUSTLE MARKET</h1><p>Polokwane | Seshego | Mankweng | Ext 40<br>Support Local. Buy Local.</p></header>
-<div class="search"><input placeholder="Search sneakers, iPhone, chicken..."><button>Search</button></div>
-<div class="cats"><span>All</span><span>Sneakers</span><span>Phones</span><span>Clothes</span><span>Food</span><span>Beauty</span></div>
-<div class="badge">🔥 SELLERS: First Product Listing FREE! Only 10 Spots Left!</div>
+<header><b>KASI HUSTLE <span>MARKET</span> 👑</b><a href="https://wa.me/27620434785?text=Hi!%20I%20want%20to%20SELL!">+ Sell Free</a></header>
+<div class="hero"><h1>Give your hustle <span>a store.</span></h1><p>Launch your own Kasi store in minutes. Share one link to sell, get paid, and serve your customers - with no tech skills needed.</p><a class="hero-btn" href="https://wa.me/27620434785?text=Hi!%20I%20want%20my%20store%20on%20Kasi%20Hustle!">Create My Store - FREE →</a><small>No card required • Cancel anytime • First product FREE</small></div>
+<div class="trust"><span>✔ 12 Products Live</span><span>✔ WhatsApp Orders</span><span>✔ Trusted in Kasi</span></div>
+<div class="search"><input id="search" oninput="doSearch()" placeholder="Search sneakers, iPhone, cake..."><button onclick="doSearch()">Search</button></div>
+<div class="cats"><button class="active" onclick="filterCat('all',this)">All</button><button onclick="filterCat('bakery',this)">🎂 Bakery</button><button onclick="filterCat('sneakers',this)">👟 Sneakers</button><button onclick="filterCat('phones',this)">📱 Phones</button><button onclick="filterCat('food',this)">🍔 Food</button><button onclick="filterCat('beauty',this)">💅 Beauty</button></div>
+<div class="badge">🔥 LIVE MARKETPLACE - Shop Real Kasi Sellers Below!</div>
 
-<h2>🔥 <span>Featured</span></h2>
+<h2>🛍️ Shop The Market</h2>
 <div class="grid">
-<!-- TSWELI REAL PHOTOS - YOUR UPLOADS -->
-<div class="card"><img src="IMG-20261219-WA0024.jpg"><div class="card-body"><h3>All Thingz Glorified Bakery</h3><p>📍 Olifantsfontein, Clayville East • Bakery</p><p class="price">Cakes From R750</p><a href="https://wa.me/27620434785?text=Hi%20Tsweli!%20Cake!"><button class="btn">Buy on WhatsApp</button></a><button class="btn2">+ Add to Cart</button></div></div>
-<div class="card"><img src="IMG-20261219-WA0027.jpg"><div class="card-body"><h3>Graduation Cake Special</h3><p>📍 Olifantsfontein • Bakery</p><p class="price">Cakes From R750</p><a href="https://wa.me/27620434785?text=Hi%20Tsweli!%20Graduation!"><button class="btn">Buy on WhatsApp</button></a><button class="btn2">+ Add to Cart</button></div></div>
-<div class="card"><img src="IMG-20261219-WA0033.jpg"><div class="card-body"><h3>Tumi Birthday Cake</h3><p>📍 Clayville East • Bakery</p><p class="price">Cakes From R750</p><a href="https://wa.me/27620434785?text=Hi%20Tsweli!%20Birthday!"><button class="btn">Buy on WhatsApp</button></a><button class="btn2">+ Add to Cart</button></div></div>
-<!-- VUVU -->
-<div class="card"><img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600"><div class="card-body"><h3>Vuvu Achaar Delight</h3><p>📍 Kasi • 1KG Achaar</p><p class="price">R70</p><a href="https://wa.me/27671538775?text=Hi%20Vuvu!%20Achaar%20R70"><button class="btn">Buy on WhatsApp</button></a><button class="btn2">+ Add to Cart</button></div></div>
+<div class="card" data-cat="bakery" data-name="tsweli cake bakery"><img src="IMG-20261219-WA0024.jpg"><div class="card-body"><h3>All Thingz Glorified Bakery</h3><p>📍 Olifantsfontein • Bakery</p><p class="price">Cakes From R750</p><a href="https://wa.me/27620434785?text=Hi%20Tsweli!%20Cake!"><button class="btn">Buy on WhatsApp</button></a><button class="btn2" onclick="addCart('Tsweli Cake - R750')">+ Add to Cart</button></div></div>
+<div class="card" data-cat="bakery" data-name="graduation cake"><img src="IMG-20261219-WA0027.jpg"><div class="card-body"><h3>Graduation Cake Special</h3><p>📍 Olifantsfontein • Bakery</p><p class="price">Cakes From R750</p><a href="https://wa.me/27620434785?text=Hi%20Tsweli!%20Graduation!"><button class="btn">Buy on WhatsApp</button></a><button class="btn2" onclick="addCart('Graduation Cake - R750')">+ Add to Cart</button></div></div>
+<div class="card" data-cat="bakery" data-name="tumi birthday cake"><img src="IMG-20261219-WA0033.jpg"><div class="card-body"><h3>Tumi Birthday Cake</h3><p>📍 Clayville East • Bakery</p><p class="price">Cakes From R750</p><a href="https://wa.me/27620434785?text=Hi%20Tsweli!%20Birthday!"><button class="btn">Buy on WhatsApp</button></a><button class="btn2" onclick="addCart('Birthday Cake - R750')">+ Add to Cart</button></div></div>
+<div class="card" data-cat="food" data-name="vuvu achaar"><img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600"><div class="card-body"><h3>Vuvu Achaar Delight 1KG</h3><p>📍 Kasi • Food</p><p class="price">R70</p><a href="https://wa.me/27671538775?text=Hi%20Vuvu!%20Achaar%20R70"><button class="btn">Buy on WhatsApp</button></a><button class="btn2" onclick="addCart('Vuvu Achaar - R70')">+ Add to Cart</button></div></div>
+<div class="card" data-cat="sneakers" data-name="airforce sneakers nike"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"><div class="card-body"><h3>Airforce Sneakers</h3><p>📍 Polokwane CBD • Sneakers</p><p class="price">R850</p><a href="https://wa.me/27620434785?text=Hi!%20Airforce%20R850"><button class="btn">Buy on WhatsApp</button></a><button class="btn2" onclick="addCart('Airforce - R850')">+ Add to Cart</button></div></div>
+<div class="card" data-cat="phones" data-name="iphone 11 phone"><img src="https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=600"><div class="card-body"><h3>iPhone 11 128GB</h3><p>📍 Seshego • Phones</p><p class="price">R4500</p><a href="https://wa.me/27620434785?text=Hi!%20iPhone%2011"><button class="btn">Buy on WhatsApp</button></a><button class="btn2" onclick="addCart('iPhone 11 - R4500')">+ Add to Cart</button></div></div>
+<div class="card" data-cat="sneakers" data-name="jordan nike sneakers"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600"><div class="card-body"><h3>Nike Jordan Fresh</h3><p>📍 Polokwane • Sneakers</p><p class="price">R1200</p><a href="https://wa.me/27620434785?text=Hi!%20Jordan"><button class="btn">Buy on WhatsApp</button></a><button class="btn2" onclick="addCart('Jordan - R1200')">+ Add to Cart</button></div></div>
+<div class="card" data-cat="phones" data-name="samsung phone"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"><div class="card-body"><h3>Samsung Phone</h3><p>📍 Mankweng • Phones</p><p class="price">R2999</p><a href="https://wa.me/27620434785?text=Hi!%20Samsung"><button class="btn">Buy on WhatsApp</button></a><button class="btn2" onclick="addCart('Samsung - R2999')">+ Add to Cart</button></div></div>
+<div class="card" data-cat="food" data-name="kota king burger"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"><div class="card-body"><h3>Five Star Kota King</h3><p>📍 Soweto • Food</p><p class="price">R35</p><a href="https://wa.me/27620434785?text=Hi!%20Kota%20R35"><button class="btn">Buy on WhatsApp</button></a><button class="btn2" onclick="addCart('Kota - R35')">+ Add to Cart</button></div></div>
+<div class="card" data-cat="food" data-name="chisanyama braai meat"><img src="https://images.unsplash.com/photo-1598103442097-8b743c96dae0?w=600"><div class="card-body"><h3>Chisanyama / Braai</h3><p>📍 Kasi • Food</p><p class="price">From R60</p><a href="https://wa.me/27620434785?text=Hi!%20Chisanyama"><button class="btn">Buy on WhatsApp</button></a><button class="btn2" onclick="addCart('Chisanyama - R60')">+ Add to Cart</button></div></div>
+<div class="card" data-cat="beauty" data-name="knotless braids hair"><img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?w=600"><div class="card-body"><h3>Knotless Braids Special</h3><p>📍 Polokwane • Beauty</p><p class="price">R350</p><a href="https://wa.me/27620434785?text=Hi!%20Braids%20R350"><button class="btn">Book on WhatsApp</button></a><button class="btn2" onclick="addCart('Braids - R350')">+ Add to Cart</button></div></div>
+<div class="card" data-cat="beauty" data-name="nails lashes"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600"><div class="card-body"><h3>Nails + Lashes Combo</h3><p>📍 Kasi Beauty</p><p class="price">From R180</p><a href="https://wa.me/27620434785?text=Hi!%20Nails"><button class="btn">Book on WhatsApp</button></a><button class="btn2" onclick="addCart('Nails - R180')">+ Add to Cart</button></div></div>
 </div>
 
-<h2>👟 <span>Sneakers & Phones - REAL PICTURES</span></h2>
-<div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"><div class="card-body"><h3>Airforce Sneakers</h3><p>📍 Polokwane CBD • Sneakers</p><p class="price">R850</p><a href="https://wa.me/27620434785?text=Hi!%20Airforce%20R850"><button class="btn">Buy on WhatsApp</button></a><button class="btn2">+ Add to Cart</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=600"><div class="card-body"><h3>iPhone 11 128GB</h3><p>📍 Seshego • Phones</p><p class="price">R4500</p><a href="https://wa.me/27620434785?text=Hi!%20iPhone%2011"><button class="btn">Buy on WhatsApp</button></a><button class="btn2">+ Add to Cart</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600"><div class="card-body"><h3>Nike Jordan Fresh</h3><p>📍 Polokwane • Sneakers</p><p class="price">R1200</p><a href="https://wa.me/27620434785?text=Hi!%20Jordan"><button class="btn">Buy on WhatsApp</button></a><button class="btn2">+ Add to Cart</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"><div class="card-body"><h3>Samsung Phone</h3><p>📍 Mankweng • Phones</p><p class="price">R2999</p><a href="https://wa.me/27620434785?text=Hi!%20Samsung"><button class="btn">Buy on WhatsApp</button></a><button class="btn2">+ Add to Cart</button></div></div>
+<h2>⚡ Everything in <span>one place</span></h2>
+<div class="features">
+<div class="feat"><b>🛍️</b><div><h3>Products</h3><p>Add your products with photos & prices. Show your hustle to the whole Kasi.</p></div></div>
+<div class="feat"><b>📦</b><div><h3>Orders</h3><p>Customers order on WhatsApp, you get the order instantly. No confusion.</p></div></div>
+<div class="feat"><b>💳</b><div><h3>Payments</h3><p>Get paid via Cash, EFT, Cash on Delivery. Simple and safe for Kasi.</p></div></div>
+<div class="feat"><b>👥</b><div><h3>Customer Accounts</h3><p>Your customers come back, they know your store, they trust you.</p></div></div>
 </div>
 
-<h2>🍔 <span>Food</span></h2>
-<div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"><div class="card-body"><h3>Five Star Kota King</h3><p>📍 Soweto • Full Kota</p><p class="price">R35</p><a href="https://wa.me/27620434785?text=Hi!%20Kota%20R35"><button class="btn">Buy on WhatsApp</button></a><button class="btn2">+ Add to Cart</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1598103442097-8b743c96dae0?w=600"><div class="card-body"><h3>Chisanyama / Braai</h3><p>📍 Kasi • Braai Plate</p><p class="price">From R60</p><a href="https://wa.me/27620434785?text=Hi!%20Chisanyama"><button class="btn">Buy on WhatsApp</button></a><button class="btn2">+ Add to Cart</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1594221708779-94832f4320d1?w=600"><div class="card-body"><h3>Roast Chicken Full</h3><p>📍 Kasi • Chicken</p><p class="price">R150</p><a href="https://wa.me/27620434785?text=Hi!%20Chicken"><button class="btn">Buy on WhatsApp</button></a><button class="btn2">+ Add to Cart</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600"><div class="card-body"><h3>Sweet Treats / Dessert</h3><p>📍 Kasi • Dessert</p><p class="price">From R50</p><a href="https://wa.me/27620434785?text=Hi!%20Dessert"><button class="btn">Buy on WhatsApp</button></a><button class="btn2">+ Add to Cart</button></div></div>
-</div>
+<div class="pay"><h3>💳 How Customers Pay You</h3><p>We make it easy for Kasi customers to pay</p><b>💵 Cash</b><b>🏦 EFT</b><b>💳 Card - Coming Soon</b><b>🚚 Delivery / Collect</b></div>
 
-<h2>💅 <span>Beauty</span></h2>
-<div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?w=600"><div class="card-body"><h3>Knotless Braids Special</h3><p>📍 Polokwane • Braids</p><p class="price">R350</p><a href="https://wa.me/27620434785?text=Hi!%20Braids%20R350"><button class="btn">Book on WhatsApp</button></a><button class="btn2">+ Add to Cart</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600"><div class="card-body"><h3>Nails + Lashes Combo</h3><p>📍 Kasi Beauty • Nails</p><p class="price">From R180</p><a href="https://wa.me/27620434785?text=Hi!%20Nails"><button class="btn">Book on WhatsApp</button></a><button class="btn2">+ Add to Cart</button></div></div>
-</div>
+<div class="how"><h3>📦 How Kasi Hustle Works</h3><p>1️⃣ Search or tap category - it really filters!</p><p>2️⃣ Tap + Add to Cart - cart counts at bottom!</p><p>3️⃣ Tap Checkout - sends your order on WhatsApp!</p><p>4️⃣ One link to share and sell - that's it!</p></div>
 
-<div class="how"><h3>📦 How To Order</h3><p>1️⃣ Find product you like</p><p>2️⃣ Tap Buy on WhatsApp</p><p>3️⃣ Pay Cash / EFT / Cash on Delivery</p><p>4️⃣ Collect or Delivery</p></div>
-<div class="sell"><h2>📢 SELL FOR FREE!</h2><p>First Product FREE! Tap below, send photo + price on WhatsApp, I add you in 2 minutes!</p><a class="sell-btn" href="https://wa.me/27620434785?text=Hi%20Mutele!%20I%20want%20to%20SELL!">+ BECOME A SELLER - WhatsApp Me</a></div>
-<footer>Kasi Hustle Market © 2026 • Made in the Kasi, for the Kasi 👑</footer>
-<a class="float" href="https://wa.me/27620434785?text=Hi!%20I%20want%20to%20SELL!">+ SELL SOMETHING</a>
+<div class="sell"><h2>📢 SELL ON KASI HUSTLE - FREE!</h2><p>First Product FREE! Tap below, send photo + price on WhatsApp, I add you in 2 minutes!</p><a class="sell-btn" href="https://wa.me/27620434785?text=Hi%20Mutele!%20I%20want%20to%20SELL%20on%20Kasi%20Hustle!">+ BECOME A SELLER - WhatsApp Me</a><p style="font-size:13px;margin-top:10px">No card required • Cancel anytime</p></div>
+<footer>KASI HUSTLE MARKET © 2026 • Made in the Kasi, for the Kasi 👑<br>Your Hustle. Your Money.</footer>
+<div class="cartbar"><span id="cartText">🛒 Cart: 0 items</span><button onclick="checkout()">Checkout on WhatsApp →</button></div>
+<script>
+let cart=[];
+function addCart(item){cart.push(item);document.getElementById('cartText').innerText='🛒 Cart: '+cart.length+' items';alert(item+' added! 🛒 Cart now: '+cart.length);}
+function checkout(){if(cart.length==0){alert('Cart empty! Tap + Add to Cart first');return;}let msg='Hi Mutele! KASI HUSTLE ORDER:%0A'+cart.join('%0A');window.open('https://wa.me/27620434785?text='+msg,'_blank');}
+function doSearch(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.getAttribute('data-name').includes(q)?'':'none';});}
+function filterCat(cat,btn){document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.card').forEach(c=>{c.style.display=(cat=='all'||c.getAttribute('data-cat')==cat)?'':'none';});}
+</script>
 </body></html>
