@@ -482,6 +482,31 @@ setTimeout(()=>{
 },1500);
 </script>
 <!-- END ADD ONLY -->
+  <!-- ADD ONLY - SERVICES CATEGORY + PATRICK CARD - DO NOT DELETE ANYTHING -->
+<script>
+// 1. Add Services button at top, next to other categories
+setTimeout(()=>{
+  let filters=document.querySelector('.filters');
+  if(filters && !document.getElementById('servFilterBtn')){
+    let b=document.createElement('button');
+    b.id='servFilterBtn'; b.className='filter-btn';
+    b.innerText='🔧 Services';
+    b.onclick=()=>filter('services');
+    filters.appendChild(b);
+  }
+  // 2. Add Patrick card at TOP of marketplace
+  let grid=document.querySelector('.grid');
+  if(grid && !document.getElementById('patrickCard')){
+    let div=document.createElement('div');
+    div.className='card'; div.id='patrickCard';
+    div.setAttribute('data-cat','services');
+    div.setAttribute('data-name','patrick appliance repair');
+    div.innerHTML='<img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600" style="height:170px;object-fit:cover"><div class="card-body"><div style="background:#FF6B00;color:#fff;padding:4px 10px;border-radius:20px;display:inline-block;font-size:12px;font-weight:900">🔧 SERVICES • 24 MONTH WARRANTY</div><h3>Patrick Appliance & Repair</h3><p>📍 Kasi • Onsite & Same Day!</p><p style="font-size:13px;color:#666">Fridges • Washing Machines • Stoves • Aircon</p><p class="price">From R250</p><button class="btn" onclick="openPage(\'page-store-patrick\')">🏪 View Patrick\'s Store</button><button class="btn2" onclick="openService(\'General Repair\',\'Patrick\',\'27651967918\')">🔧 Book Repair</button></div>';
+    grid.prepend(div);
+  }
+},1500);
+</script>
+<!-- END ADD ONLY -->
 </body></html>
 <!-- ADD ONLY - FAVOURITES + DELIVERY - DO NOT DELETE ANYTHING ABOVE -->
 <style>
