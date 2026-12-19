@@ -393,6 +393,56 @@ setTimeout(addStoreButtons,1500);
 setInterval(addStoreButtons,3000);
 </script>
 <!-- END ADD ONLY -->
+  <!-- ADD ONLY - ORDER WITH MESSAGE - DO NOT DELETE ANYTHING -->
+<style>
+.order-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000a;z-index:400;align-items:flex-end;justify-content:center}
+.order-box{background:#1a1a1a;width:100%;max-width:480px;border-radius:25px 25px 0 0;padding:20px;padding-bottom:30px}
+.order-box input,.order-box textarea{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #333;background:#222;color:#fff;font-size:16px}
+.order-send{background:#25D366;color:#fff;border:0;padding:15px;width:100%;border-radius:25px;font-weight:900;font-size:17px}
+.order-cancel{background:#333;color:#fff;border:0;padding:12px;width:100%;border-radius:25px;margin-top:8px}
+</style>
+
+<div class="order-modal" id="orderModal">
+<div class="order-box">
+<h2 style="color:#FF6B00;margin:0">🧁 Order <span id="orderProductName" style="color:#FFD166"></span></h2>
+<p style="color:#ddd" id="orderProductPrice"></p>
+<label style="color:#FFD166;font-weight:bold">Your Name</label>
+<input id="custName" placeholder="e.g. Thabo">
+<label style="color:#FFD166;font-weight:bold">Your Message - you can edit it!</label>
+<textarea id="custMsg" rows="3">Hey Lutendo, I saw this cake on your store and can I order! ❤️</textarea>
+<button class="order-send" onclick="sendOrder()">Send Order on WhatsApp →</button>
+<button class="order-cancel" onclick="closeOrder()">Cancel</button>
+<p style="font-size:12px;color:#aaa;text-align:center">This will open WhatsApp to Lutendo with your message + cake name.</p>
+</div>
+</div>
+
+<script>
+let currentProduct=''; let currentPrice='';
+function openOrder(product,price){
+  currentProduct=product; currentPrice=price;
+  document.getElementById('orderProductName').innerText=product;
+  document.getElementById('orderProductPrice').innerText=price+' • From Tsweli\'s Store';
+  document.getElementById('custMsg').value='Hey Lutendo, I saw this '+product+' ('+price+') on your store and can I order! ❤️';
+  document.getElementById('orderModal').style.display='flex';
+}
+function closeOrder(){document.getElementById('orderModal').style.display='none';}
+function sendOrder(){
+  let name=document.getElementById('custName').value||'Customer';
+  let msg=document.getElementById('custMsg').value;
+  let full='Hi Lutendo! 👋%0A%0AMy name is '+encodeURIComponent(name)+'%0A%0A'+encodeURIComponent(msg)+'%0A%0AProduct: '+encodeURIComponent(currentProduct)+'%0A Price: '+encodeURIComponent(currentPrice)+'%0A Store: Tsweli\'s Store';
+  window.open('https://wa.me/27620434785?text='+full,'_blank');
+  closeOrder();
+}
+// Auto-connect ALL Order buttons inside Tsweli store to use this form
+setTimeout(()=>{
+  document.querySelectorAll('#page-store-tsweli .btn').forEach(btn=>{
+    let card=btn.closest('div');
+    let title=card.querySelector('b') ? card.querySelector('b').innerText : 'Cake';
+    btn.onclick=(e)=>{e.preventDefault();openOrder(title,'From R750');};
+  });
+},1500);
+</script>
+<!-- END ADD ONLY -->
 </body></html>
 <!-- ADD ONLY - FAVOURITES + DELIVERY - DO NOT DELETE ANYTHING ABOVE -->
 <style>
