@@ -184,6 +184,44 @@ setTimeout(()=>{
 },1000);
 </script>
 <!-- END ADD ONLY -->
+  <!-- ADD ONLY - SELLER LOGIN VIA WHATSAPP - DO NOT DELETE ANYTHING -->
+<style>
+.login-box{background:#1a1a1a;border:1px solid #333;padding:20px;border-radius:18px;margin:15px}
+.login-box input{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #333;background:#222;color:#fff;font-size:16px}
+.login-btn{background:#25D366;color:#fff;padding:14px;border-radius:25px;font-weight:900;display:block;text-align:center;text-decoration:none;margin-top:10px}
+</style>
+<div class="info-page" id="page-login">
+<button class="info-close" onclick="closePage()">← Back</button>
+<h2>🔑 Seller Login</h2>
+<p>Welcome back, Hustler! No password needed - we login with WhatsApp, it's safer & easier!</p>
+<div class="login-box">
+<p style="color:#FFD166;margin:0">Step 1: Type your details</p>
+<input id="loginName" placeholder="Your Name - e.g. Tsweli">
+<input id="loginPhone" placeholder="Your WhatsApp Number - e.g. 0620434785">
+<p style="color:#FFD166;margin:10px 0 0">Step 2: Tap below</p>
+<a class="login-btn" href="#" onclick="doLogin()">Login on WhatsApp →</a>
+<p style="font-size:13px;color:#aaa;margin-top:12px">What happens next? WhatsApp opens to Mutele with your name + number. Mutele confirms you are a seller, and helps you add / edit your products. No password to forget!</p>
+</div>
+<div class="box" style="background:#1a1a1a;border:1px solid #333;padding:15px;border-radius:15px;margin:15px">
+<b style="color:#FFD166">New Seller? Don't have an account?</b><br><span style="color:#ddd">Tap Start Selling FREE in the menu - send your photo + price, we create your account FREE in 2 minutes!</span>
+</div>
+</div>
+<script>
+function doLogin(){
+  let n=document.getElementById('loginName').value;
+  let p=document.getElementById('loginPhone').value;
+  if(!n||!p){alert('Please type your Name + WhatsApp Number first!');return;}
+  let msg='Hi Mutele! I want to LOGIN as Seller on Kasi Hustle:%0AName: '+n+'%0AWhatsApp: '+p;
+  window.open('https://wa.me/27620434785?text='+msg,'_blank');
+}
+// Connect Login menu link to this page
+setTimeout(()=>{
+  document.querySelectorAll('.menu-panel a').forEach(a=>{
+    if(a.innerText.includes('Login')){a.onclick=(e)=>{e.preventDefault();toggleMenu();openPage('page-login');};}
+  });
+},1200);
+</script>
+<!-- END ADD ONLY -->
 </body></html>
 <!-- ADD ONLY - FAVOURITES + DELIVERY - DO NOT DELETE ANYTHING ABOVE -->
 <style>
