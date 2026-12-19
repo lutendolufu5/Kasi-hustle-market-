@@ -507,6 +507,42 @@ setTimeout(()=>{
 },1500);
 </script>
 <!-- END ADD ONLY -->
+  <!-- ADD ONLY - DELETE FOREVER FIX - DO NOT DELETE ANYTHING -->
+<script>
+// FIX: Remember deleted products forever, even after refresh
+function hideDeletedForever(){
+  let deleted=JSON.parse(localStorage.getItem('kasi_deleted')||'[]');
+  document.querySelectorAll('.card').forEach(card=>{
+    let name=card.querySelector('h3') ? card.querySelector('h3').innerText.trim() : '';
+    if(deleted.includes(name)){ card.style.display='none'; card.remove(); }
+  });
+}
+// Run on load + every 2 seconds
+setTimeout(hideDeletedForever,800);
+setInterval(hideDeletedForever,2000);
+
+// Override delete buttons to save to deleted list
+setTimeout(()=>{
+  document.querySelectorAll('.del-btn').forEach(btn=>{
+    btn.onclick=()=>{
+      let card=btn.closest('.card');
+      let name=card.querySelector('h3') ? card.querySelector('h3').innerText.trim() : 'this product';
+      if(confirm('Delete '+name+'? Are you sure? It will NOT come back!')){
+        let deleted=JSON.parse(localStorage.getItem('kasi_deleted')||'[]');
+        if(!deleted.includes(name)) deleted.push(name);
+        localStorage.setItem('kasi_deleted',JSON.stringify(deleted));
+        // Also remove from saved products
+        let saved=JSON.parse(localStorage.getItem('kasi_products')||'[]');
+        saved=saved.filter(p=>p.name!==name);
+        localStorage.setItem('kasi_products',JSON.stringify(saved));
+        card.remove();
+        alert(name+' DELETED FOREVER! ✅ It will NOT come back!');
+      }
+    };
+  });
+},2000);
+</script>
+<!-- END ADD ONLY -->
 </body></html>
 <!-- ADD ONLY - FAVOURITES + DELIVERY - DO NOT DELETE ANYTHING ABOVE -->
 <style>
