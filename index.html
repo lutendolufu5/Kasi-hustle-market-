@@ -308,6 +308,36 @@ setTimeout(()=>{
 },1300);
 </script>
 <!-- END ADD ONLY -->
+  <!-- ADD ONLY - DELETE PRODUCT - DO NOT DELETE ANYTHING -->
+<style>
+.del-btn{position:absolute;top:10px;left:10px;background:#FF2D55;color:#fff;border:0;width:32px;height:32px;border-radius:50%;font-size:16px;font-weight:900;box-shadow:0 2px 8px #0005}
+</style>
+<script>
+// ADD ONLY - Delete button on every product
+function addDeleteButtons(){
+  document.querySelectorAll('.card').forEach(card=>{
+    if(card.querySelector('.del-btn')) return; // already has delete button
+    let d=document.createElement('button');
+    d.className='del-btn'; d.innerText='✕';
+    d.onclick=()=>{
+      let name=card.querySelector('h3') ? card.querySelector('h3').innerText : 'this product';
+      if(confirm('Delete '+name+'? Are you sure?')){
+        // Remove from saved products too
+        let saved=JSON.parse(localStorage.getItem('kasi_products')||'[]');
+        saved=saved.filter(p=>p.name!==name);
+        localStorage.setItem('kasi_products',JSON.stringify(saved));
+        card.remove();
+        alert(name+' DELETED! ✅');
+      }
+    };
+    card.appendChild(d);
+  });
+}
+// Run now + run again when new products are added
+setTimeout(addDeleteButtons,1500);
+setInterval(addDeleteButtons,3000);
+</script>
+<!-- END ADD ONLY -->
 </body></html>
 <!-- ADD ONLY - FAVOURITES + DELIVERY - DO NOT DELETE ANYTHING ABOVE -->
 <style>
