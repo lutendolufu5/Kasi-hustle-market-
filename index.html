@@ -76,6 +76,40 @@ function checkout(){if(cart.length==0){alert('Cart empty! Tap + Add to Cart firs
 function doSearch(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.getAttribute('data-name').includes(q)?'':'none';});}
 function filterCat(cat,btn){document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.card').forEach(c=>{c.style.display=(cat=='all'||c.getAttribute('data-cat')==cat)?'':'none';});}
 </script>
+  <!-- ADD ONLY - HAMBURGER MENU - DO NOT DELETE ANYTHING ABOVE -->
+<style>
+.menu-btn{position:fixed;top:12px;right:14px;z-index:200;background:#FF6B00;color:#fff;border:2px solid #fff;width:48px;height:48px;border-radius:12px;font-size:26px;font-weight:900;box-shadow:0 3px 12px #0005}
+.menu-panel{position:fixed;top:0;right:-280px;width:260px;height:100%;background:#000;border-left:3px solid #FF6B00;z-index:199;padding:20px;transition:0.3s}
+.menu-panel.open{right:0}
+.menu-panel h3{color:#FF6B00;margin:5px 0 20px;font-size:22px}
+.menu-panel a{display:block;color:#fff;text-decoration:none;padding:14px 10px;font-size:19px;font-weight:bold;border-bottom:1px solid #222}
+.menu-panel a:hover{color:#FF6B00}
+.menu-panel .trial{background:#FF6B00;color:#fff;text-align:center;border-radius:12px;margin-top:20px}
+.menu-close{background:#222;color:#fff;border:0;padding:10px 16px;border-radius:10px;font-size:16px;margin-bottom:15px}
+.menu-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:#0008;display:none;z-index:198}
+.menu-overlay.show{display:block}
+</style>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+<div class="menu-panel" id="menuPanel">
+<button class="menu-close" onclick="toggleMenu()">✕ Close</button>
+<h3>KASI HUSTLE 👑</h3>
+<a href="#" onclick="toggleMenu()">🏠 Home</a>
+<a href="#features" onclick="toggleMenu()">⚡ Features</a>
+<a href="#" onclick="toggleMenu();alert('Seller Pricing: First product FREE! Then R99/month to advertise - Coming Soon!')">💰 Pricing</a>
+<a href="#" onclick="toggleMenu();alert('⭐ Spotlight: Tsweli Bakery is our Spotlight Seller this week! 🎂')">⭐ Spotlight</a>
+<a href="https://wa.me/27620434785?text=Hi!%20I%20need%20support%20on%20Kasi%20Hustle!" onclick="toggleMenu()">🛟 Support</a>
+<a href="https://wa.me/27620434785?text=Hi%20Mutele!%20Contacting%20you%20from%20Kasi%20Hustle!" onclick="toggleMenu()">📞 Contact</a>
+<a href="https://wa.me/27620434785?text=Hi!%20I%20want%20to%20login%20as%20a%20seller!" onclick="toggleMenu()">🔑 Login - Seller</a>
+<a class="trial" href="https://wa.me/27620434785?text=Hi!%20I%20want%20to%20start%20SELLING%20FREE%20on%20Kasi%20Hustle!" onclick="toggleMenu()">🚀 Start Selling FREE!</a>
+</div>
+<script>
+function toggleMenu(){
+  document.getElementById('menuPanel').classList.toggle('open');
+  document.getElementById('menuOverlay').classList.toggle('show');
+}
+</script>
+<!-- END ADD ONLY -->
 </body></html>
 <!-- ADD ONLY - FAVOURITES + DELIVERY - DO NOT DELETE ANYTHING ABOVE -->
 <style>
