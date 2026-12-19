@@ -222,6 +222,92 @@ setTimeout(()=>{
 },1200);
 </script>
 <!-- END ADD ONLY -->
+  <!-- ADD ONLY - ADD PRODUCT WITH PICTURE - DO NOT DELETE ANYTHING -->
+<style>
+.add-form{background:#1a1a1a;border:1px solid #333;padding:18px;border-radius:18px;margin:15px}
+.add-form input,.add-form select{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #333;background:#222;color:#fff;font-size:16px}
+.add-form label{color:#FFD166;font-weight:bold;font-size:14px}
+.preview-img{width:100%;height:180px;object-fit:cover;border-radius:15px;display:none;margin-top:10px}
+.add-btn2{background:#FF6B00;color:#fff;border:0;padding:15px;width:100%;border-radius:25px;font-weight:900;font-size:17px;margin-top:10px}
+</style>
+
+<div class="info-page" id="page-addproduct">
+<button class="info-close" onclick="closePage()">← Back</button>
+<h2>➕ Add Product - Owner Only</h2>
+<p>Only YOU, Mutele, add products here. Seller sends you photo on WhatsApp, you add it here!</p>
+<div class="add-form">
+<label>📸 Product Photo - Tap to Choose from Gallery</label>
+<input type="file" id="newImg" accept="image/*" onchange="previewImg(event)">
+<img id="preview" class="preview-img">
+<label>Product Name</label>
+<input id="newName" placeholder="e.g. Tsweli Cake, Airforce, Achaar">
+<label>Price - e.g. R750</label>
+<input id="newPrice" placeholder="e.g. R750">
+<label>Category</label>
+<select id="newCat"><option value="bakery">🎂 Bakery</option><option value="food">🍔 Food</option><option value="sneakers">👟 Sneakers</option><option value="phones">📱 Phones</option><option value="beauty">💅 Beauty</option></select>
+<label>Location</label>
+<input id="newLoc" placeholder="e.g. Olifantsfontein">
+<label>Seller WhatsApp - e.g. 27620434785</label>
+<input id="newWA" placeholder="276... - without +">
+<button class="add-btn2" onclick="saveProduct()">✅ ADD PRODUCT TO APP</button>
+<p style="font-size:13px;color:#aaa">After you tap, product appears at the TOP of the marketplace instantly!</p>
+</div>
+</div>
+
+<script>
+let tempImg='';
+function previewImg(e){
+  let f=e.target.files[0]; if(!f) return;
+  let r=new FileReader();
+  r.onload=(ev)=>{tempImg=ev.target.result;let p=document.getElementById('preview');p.src=tempImg;p.style.display='block';};
+  r.readAsDataURL(f);
+}
+function saveProduct(){
+  let name=document.getElementById('newName').value;
+  let price=document.getElementById('newPrice').value;
+  let cat=document.getElementById('newCat').value;
+  let loc=document.getElementById('newLoc').value||'Kasi';
+  let wa=document.getElementById('newWA').value||'27620434785';
+  if(!name||!price){alert('Please type Name + Price!');return;}
+  if(!tempImg){alert('Please choose a photo first!');return;}
+  let grid=document.querySelector('.grid');
+  let div=document.createElement('div');
+  div.className='card'; div.setAttribute('data-cat',cat); div.setAttribute('data-name',name.toLowerCase());
+  div.innerHTML='<img src="'+tempImg+'"><div class="card-body"><h3>'+name+'</h3><p>📍 '+loc+' • '+cat+'</p><p class="price">'+price+'</p><a href="https://wa.me/'+wa+'?text=Hi!%20I%20want%20'+encodeURIComponent(name)+'"><button class="btn">Buy on WhatsApp</button></a><button class="btn2" onclick="addCart(\''+name+' - '+price+'\')">+ Add to Cart</button></div>';
+  grid.prepend(div);
+  // Save so it stays after refresh
+  let saved=JSON.parse(localStorage.getItem('kasi_products')||'[]');
+  saved.unshift({name,price,cat,loc,wa,img:tempImg});
+  localStorage.setItem('kasi_products',JSON.stringify(saved));
+  alert(name+' ADDED! 🎉 It is now LIVE on your app!');
+  closePage();
+  // clear form
+  document.getElementById('newName').value='';document.getElementById('newPrice').value='';document.getElementById('preview').style.display='none';tempImg='';
+}
+// Load saved products when app opens
+window.addEventListener('load',()=>{
+  let saved=JSON.parse(localStorage.getItem('kasi_products')||'[]');
+  let grid=document.querySelector('.grid'); if(!grid) return;
+  saved.reverse().forEach(p=>{
+    let div=document.createElement('div');
+    div.className='card'; div.setAttribute('data-cat',p.cat); div.setAttribute('data-name',p.name.toLowerCase());
+    div.innerHTML='<img src="'+p.img+'"><div class="card-body"><h3>'+p.name+'</h3><p>📍 '+p.loc+'</p><p class="price">'+p.price+'</p><a href="https://wa.me/'+p.wa+'?text=Hi!"><button class="btn">Buy on WhatsApp</button></a><button class="btn2" onclick="addCart(\''+p.name+'\')">+ Add to Cart</button></div>';
+    grid.prepend(div);
+  });
+});
+// Connect menu - add Add Product link
+setTimeout(()=>{
+  let panel=document.getElementById('menuPanel');
+  if(panel && !document.getElementById('addProdLink')){
+    let a=document.createElement('a');
+    a.id='addProdLink'; a.innerText='➕ Add Product (Owner)';
+    a.style.background='#FF6B00'; a.style.borderRadius='12px'; a.style.textAlign='center';
+    a.onclick=(e)=>{e.preventDefault();toggleMenu();openPage('page-addproduct');};
+    panel.appendChild(a);
+  }
+},1300);
+</script>
+<!-- END ADD ONLY -->
 </body></html>
 <!-- ADD ONLY - FAVOURITES + DELIVERY - DO NOT DELETE ANYTHING ABOVE -->
 <style>
