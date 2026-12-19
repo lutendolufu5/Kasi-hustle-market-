@@ -1,23 +1,70 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kasi Hustle Market</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#fff7ed;color:#1a1a1a}.top{background:#111;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}.top b{font-size:19px}.top b span{color:#ff9d00}.menuBtn{background:none;border:none;color:#fff;font-size:24px;cursor:pointer}.drawer{display:none;position:fixed;top:0;right:0;bottom:0;width:260px;background:#fff;z-index:100;padding:18px;box-shadow:-5px 0 20px rgba(0,0,0,.2)}.drawer.open{display:block}.drawer h3{margin-bottom:14px}.drawer a{display:block;padding:13px 10px;border-bottom:1px solid #eee;text-decoration:none;color:#111;font-weight:bold;font-size:15px}.drawer .close{position:absolute;top:10px;right:14px;font-size:22px;background:none;border:none}.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90}.overlay.open{display:block}.sellerBtn{display:block;margin:12px;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:14px;font-weight:bold;text-decoration:none;font-size:16px}.spot{background:linear-gradient(135deg,#ff9d00,#ff5e00);color:#fff;margin:12px;border-radius:16px;padding:16px}.spot small{background:#fff;color:#e65c00;padding:4px 10px;border-radius:20px;font-weight:bold;font-size:11px}.spot h2{margin:10px 0 4px;font-size:22px}.cats{display:flex;gap:8px;overflow-x:auto;padding:0 12px 10px}.cats button{white-space:nowrap;border:1px solid #ddd;background:#fff;padding:9px 14px;border-radius:20px;font-weight:bold}.cats button.active{background:#111;color:#fff}.search{margin:0 12px 12px}.search input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}.card{background:#fff;border:1px solid #eee;border-radius:14px;overflow:hidden}.card img{width:100%;height:130px;object-fit:cover}.card .in{padding:10px}.card h3{font-size:15px}.card p{font-size:12px;color:#666;margin:4px 0}.price{font-weight:bold;color:#e65c00}.card a{display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;padding:9px;border-radius:8px;margin-top:8px;font-weight:bold;font-size:13px}.sec{margin:22px 12px}.sec h2{margin-bottom:10px}.pricebox{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.pbox{border:2px solid #eee;border-radius:14px;padding:12px;text-align:center}.pbox.hot{border-color:#ff9d00;background:#fff7ed}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal .box{background:#fff;border-radius:16px;padding:18px;max-height:85vh;overflow:auto;width:100%;max-width:420px}.modal input,.modal select,.modal textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0}.modal label{font-size:12px;font-weight:bold;color:#555}.sendBtn{display:block;background:#25D366;color:#fff;text-align:center;padding:13px;border-radius:12px;font-weight:bold;text-decoration:none;margin-top:10px}.footer{background:#111;color:#fff;text-align:center;padding:18px;margin-top:20px;font-size:13px}</style></head><body>
-<div class="top"><b>KASI HUSTLE <span>MARKET</span></b><button class="menuBtn" onclick="openMenu()">☰</button></div>
-<div class="overlay" id="overlay" onclick="closeMenu()"></div>
-<div class="drawer" id="drawer"><button class="close" onclick="closeMenu()">✕</button><h3>Menu</h3><a href="#" onclick="closeMenu()">🏠 Home</a><a href="#spot" onclick="closeMenu()">⭐ Spotlight</a><a href="#pricing" onclick="closeMenu()">💰 Pricing</a><a href="#" onclick="closeMenu();document.getElementById('sellerModal').classList.add('open');return false">➕ Become a Seller</a><a href="#" onclick="closeMenu();openModal('Support: WhatsApp us on 071 123 4567. We reply within 1 hour, 8am-8pm.')">🛟 Support</a><a href="#" onclick="closeMenu();openModal('Contact: Email hello@kasihustle.co.za | WhatsApp 071 123 4567 | Based in South Africa')">📞 Contact Us</a><a href="#" onclick="closeMenu();openModal('Terms: Sellers must deliver what they advertise. Buyers pay on delivery.')">📜 Terms</a><a href="#" onclick="closeMenu();openModal('Privacy: We never sell your data.')">🔒 Privacy</a></div>
-<a class="sellerBtn" href="#" onclick="document.getElementById('sellerModal').classList.add('open');return false">➕ Become a Seller - It's FREE</a>
-<div class="spot" id="spot"><small>⭐ SPOTLIGHT - SELLER OF THE WEEK</small><h2>Mama Nthabi's Kota</h2><p>⭐ 4.9 | 120+ Happy Customers | Durban, Umlazi</p><p>Kota R35 Only!</p><a class="btn" style="display:inline-block;background:#111;color:#fff;padding:10px 16px;border-radius:20px;margin-top:12px;text-decoration:none;font-weight:bold" href="https://wa.me/27600000000">Order on WhatsApp →</a></div>
-<div class="cats"><button class="active" onclick="filterCat('all',this)">All</button><button onclick="filterCat('food',this)">🍔 Food</button><button onclick="filterCat('chisanyama',this)">🍖 Chisanyama</button><button onclick="filterCat('salon',this)">💇🏾‍♀️ Salon</button><button onclick="filterCat('beauty',this)">💅 Beauty</button></div>
-<div class="search"><input placeholder="🔍 Search kota, chisanyama, salon, braids..."></div>
-<div class="grid">
-<div class="card" data-cat="food"><img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600"><div class="in"><h3>Mama Nthabi's Kota</h3><p>📍 Umlazi • ⭐ 4.9</p><div class="price">R35</div><a href="https://wa.me/27600000000">Order on WhatsApp</a></div></div>
-<div class="card" data-cat="chisanyama"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600"><div class="in"><h3>Braai King Chisanyama</h3><p>📍 Soweto • ⭐ 4.8</p><div class="price">R80 - Plate</div><a href="https://wa.me/27600000000">Order on WhatsApp</a></div></div>
-<div class="card" data-cat="salon"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600"><div class="in"><h3>Queen's Hair Salon</h3><p>📍 Braamfontein • ⭐ 4.9</p><div class="price">R250 - Braids</div><a href="https://wa.me/27600000000">Book on WhatsApp</a></div></div>
-<div class="card" data-cat="chisanyama"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600"><div class="in"><h3>Uncle T's Shisanyama</h3><p>📍 Tembisa • ⭐ 4.7</p><div class="price">R100 - Grill + Pap</div><a href="https://wa.me/27600000000">Order on WhatsApp</a></div></div>
-<div class="card" data-cat="salon"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600"><div class="in"><h3>Glow Up Beauty Salon</h3><p>📍 Mamelodi • ⭐ 5.0</p><div class="price">R150 - Wig Install</div><a href="https://wa.me/27600000000">Book on WhatsApp</a></div></div>
-<div class="card" data-cat="beauty"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600"><div class="in"><h3>Nailed It By Zinhle</h3><p>📍 Alexandra • ⭐ 4.8</p><div class="price">R180 - Nails</div><a href="https://wa.me/27600000000">Book on WhatsApp</a></div></div>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kasi Hustle Market</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#111;color:#fff}
+header{background:#000;padding:18px;text-align:center;border-bottom:3px solid #FF9D00}
+header h1{margin:0;font-size:28px}header h1 span{color:#FF9D00}header p{color:#ccc;margin:5px 0 0}
+.search{padding:15px}.search input{width:100%;padding:14px;border-radius:25px;border:none;font-size:16px}
+.badge{background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;display:inline-block;font-weight:bold;margin:10px 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 15px 20px}
+.card{background:#1e1e1e;border-radius:16px;overflow:hidden;border:1px solid #333}
+.card .img{height:130px;display:flex;align-items:center;justify-content:center;font-size:55px;background:linear-gradient(135deg,#FF9D00,#FF5722)}
+.card.pink .img{background:linear-gradient(135deg,#FF6B9D,#C2185B)}
+.card.green .img{background:linear-gradient(135deg,#25D366,#128C7E)}
+.card.purple .img{background:linear-gradient(135deg,#9C27B0,#673AB7)}
+.card.blue .img{background:linear-gradient(135deg,#2196F3,#0D47A1)}
+.card.brown .img{background:linear-gradient(135deg,#795548,#3E2723)}
+.card-body{padding:12px}.card-body h3{margin:0 0 5px;font-size:16px}.card-body p{margin:3px 0;color:#ccc;font-size:13px}
+.price{color:#FF9D00;font-weight:bold;font-size:18px!important}.card-body a{text-decoration:none}
+.btn{background:#25D366;color:#fff;border:none;padding:11px;width:100%;border-radius:10px;font-weight:bold;font-size:15px;margin-top:8px;cursor:pointer}
+.sell{background:#FF9D00;color:#000;padding:18px;text-align:center;margin:0 15px 20px;border-radius:16px}
+.sell h2{margin:0}.sell p{margin:8px 0}.sell button{background:#000;color:#fff;border:none;padding:12px 20px;border-radius:25px;font-weight:bold;font-size:16px}
+footer{text-align:center;color:#888;padding:20px;font-size:13px}
+</style></head><body>
+<header><h1>KASI HUSTLE <span>MARKET</span> 🔥</h1><p>Buy & Sell in the Kasi - FREE!</p></header>
+<div class="search"><input id="search" onkeyup="filter()" placeholder="🔍 Search Kota, Cakes, Braids, Chisanyama..."></div>
+<span class="badge">✨ NEW: Bakery Now Live!</span>
+
+<div class="grid" id="grid">
+<!-- TSWELI - NEW -->
+<div class="card pink"><div class="img">🎂</div><div class="card-body">
+<h3>All Thingz Glorified Bakery</h3><p>By Tsweli - Birthday, Graduation, Baby Shower Cakes</p><p>📍 Olifantsfontein, Clayville East</p><p class="price">Cakes From R750</p>
+<a href="https://wa.me/27620434785?text=Hi%20Tsweli!%20I%20saw%20your%20cakes%20on%20Kasi%20Hustle%20Market.%20I%20want%20to%20order%20a%20cake!"><button class="btn">Order on WhatsApp</button></a>
+</div></div>
+
+<!-- VUVU -->
+<div class="card brown"><div class="img">🌶️</div><div class="card-body">
+<h3>Vuvu Achaar Delight</h3><p>The BIG Last Batch - 1KG</p><p>📍 Kasi - Delivery Available</p><p class="price">R70</p>
+<a href="https://wa.me/27671538775?text=Hi%20Vuvu!%20I%20want%20to%20order%20your%20Achaar%201KG%20R70%20from%20Kasi%20Hustle!"><button class="btn">Order on WhatsApp</button></a>
+</div></div>
+
+<!-- KOTA -->
+<div class="card"><div class="img">🍔</div><div class="card-body">
+<h3>Five Star Kota King</h3><p>Full Kota + Chips + Cheese + Polony</p><p>📍 Soweto</p><p class="price">R35</p>
+<a href="https://wa.me/27620434785?text=Hi!%20I%20want%20to%20order%20a%20Kota%20R35"><button class="btn">Order on WhatsApp</button></a>
+</div></div>
+
+<!-- CHISANYAMA -->
+<div class="card"><div class="img">🔥</div><div class="card-body">
+<h3>Chisanyama King</h3><p>Chisanyama + Pap + Chakalaka</p><p>📍 Umlazi</p><p class="price">R80</p>
+<a href="https://wa.me/27620434785?text=Hi!%20I%20want%20Chisanyama%20R80"><button class="btn">Order on WhatsApp</button></a>
+</div></div>
+
+<!-- SALON -->
+<div class="card purple"><div class="img">💅</div><div class="card-body">
+<h3>Glam Braids Salon</h3><p>Knotless Braids, Nails, Wig Install</p><p>📍 Maboneng</p><p class="price">Braids R250</p>
+<a href="https://wa.me/27620434785?text=Hi!%20I%20want%20to%20book%20Braids%20R250"><button class="btn">Order on WhatsApp</button></a>
+</div></div>
+
+<!-- SNEAKERS -->
+<div class="card blue"><div class="img">👟</div><div class="card-body">
+<h3>Kasi Kicks</h3><p>Sneakers - All Sizes, New Stock</p><p>📍 Polokwane</p><p class="price">From R450</p>
+<a href="https://wa.me/27620434785?text=Hi!%20I%20want%20sneakers"><button class="btn">Order on WhatsApp</button></a>
+</div></div>
 </div>
-<div class="sec" id="pricing"><h2>💰 Seller Pricing</h2><div class="pricebox"><div class="pbox"><b>FREE</b><p>1 Listing</p></div><div class="pbox hot"><b>R20 / mo</b><p>3 Listings</p></div><div class="pbox"><b>R50 / mo</b><p>Spotlight</p></div></div></div>
-<div class="modal" id="modal" onclick="this.classList.remove('open')"><div class="box"><p id="modalText"></p><br><button onclick="document.getElementById('modal').classList.remove('open')" style="padding:10px 16px;background:#111;color:#fff;border-radius:10px;border:none">Close</button></div></div>
-<div class="modal" id="sellerModal"><div class="box"><h2>➕ Become a Seller</h2><p style="font-size:13px;color:#666">Fill in - sends to us on WhatsApp!</p><label>Your Name</label><input id="sName" placeholder="e.g. Thandi"><label>Business Name</label><input id="sBiz" placeholder="e.g. Thandi's Salon"><label>Business Type</label><select id="sType"><option>Salon</option><option>Chisanyama / Braai</option><option>Kota / Food</option><option>Beauty / Nails</option><option>Fashion</option><option>Other</option></select><label>WhatsApp Number</label><input id="sPhone" placeholder="071 123 4567"><label>Location</label><input id="sLoc" placeholder="e.g. Soweto"><label>What do you sell + Price?</label><textarea id="sDesc" rows="3" placeholder="e.g. Knotless Braids R250"></textarea><a class="sendBtn" href="#" onclick="sendSeller();return false">Send via WhatsApp →</a><br><button onclick="document.getElementById('sellerModal').classList.remove('open')" style="padding:10px;width:100%;background:#eee;border:none;border-radius:10px;margin-top:8px">Close</button></div></div>
-<div class="footer">Kasi Hustle Market © 2026<br>Made with ❤️ in South Africa</div>
-<script>function openMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open')}function closeMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open')}function filterCat(c,btn){document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.card').forEach(card=>{card.style.display=(c==='all'||card.dataset.cat===c)?'block':'none'})}function openModal(t){document.getElementById('modalText').innerText=t;document.getElementById('modal').classList.add('open')}function sendSeller(){var m='Hi Kasi Hustle! I want to be a seller%0A%0AName: '+encodeURIComponent(document.getElementById('sName').value)+'%0ABusiness: '+encodeURIComponent(document.getElementById('sBiz').value)+'%0AType: '+encodeURIComponent(document.getElementById('sType').value)+'%0AWhatsApp: '+encodeURIComponent(document.getElementById('sPhone').value)+'%0ALocation: '+encodeURIComponent(document.getElementById('sLoc').value)+'%0ASells: '+encodeURIComponent(document.getElementById('sDesc').value);window.open('https://wa.me/27600000000?text='+m,'_blank')}</script>
+
+<div class="sell"><h2>📢 SELL FOR FREE!</h2><p>First Product FREE! No fees, just WhatsApp orders.</p><button onclick="alert('WhatsApp Mutele to become a seller!')">+ BECOME A SELLER</button></div>
+<footer>Kasi Hustle Market © 2026 • Made in the Kasi, for the Kasi 👑</footer>
+<script>function filter(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'':'none'})}</script>
 </body></html>
