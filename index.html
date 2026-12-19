@@ -543,6 +543,50 @@ setTimeout(()=>{
 },2000);
 </script>
 <!-- END ADD ONLY -->
+  <!-- ADD ONLY - DELETE FOREVER FINAL FIX - DO NOT DELETE ANYTHING -->
+<script>
+// FINAL FIX - Use ONE delete system for ALL products
+// 1. Hide deleted products IMMEDIATELY when app opens, before they even show
+(function(){
+  let deleted=JSON.parse(localStorage.getItem('kasi_deleted')||'[]');
+  // Hide with CSS so they never flash
+  let style=document.createElement('style');
+  style.innerHTML='.card{display:block}';
+  document.head.appendChild(style);
+  function hideNow(){
+    document.querySelectorAll('.card').forEach(card=>{
+      let h=card.querySelector('h3');
+      if(!h) return;
+      let name=h.innerText.trim();
+      if(deleted.includes(name)){
+        card.remove();
+      }
+    });
+  }
+  hideNow();
+  setInterval(hideNow,500);
+})();
+
+// 2. Catch EVERY delete click, even old buttons - using delegation
+document.addEventListener('click',function(e){
+  if(!e.target.classList.contains('del-btn')) return;
+  e.stopPropagation();
+  e.preventDefault();
+  let card=e.target.closest('.card');
+  if(!card) return;
+  let name=card.querySelector('h3') ? card.querySelector('h3').innerText.trim() : 'product';
+  if(!confirm('Delete '+name+' FOREVER? It will NOT come back!')) return;
+  let deleted=JSON.parse(localStorage.getItem('kasi_deleted')||'[]');
+  if(!deleted.includes(name)) deleted.push(name);
+  localStorage.setItem('kasi_deleted',JSON.stringify(deleted));
+  let saved=JSON.parse(localStorage.getItem('kasi_products')||'[]');
+  saved=saved.filter(p=>p.name.trim()!==name);
+  localStorage.setItem('kasi_products',JSON.stringify(saved));
+  card.remove();
+  alert(name+' DELETED FOREVER! ✅');
+},true); // true = catch it BEFORE old code!
+</script>
+<!-- END ADD ONLY -->
 </body></html>
 <!-- ADD ONLY - FAVOURITES + DELIVERY - DO NOT DELETE ANYTHING ABOVE -->
 <style>
