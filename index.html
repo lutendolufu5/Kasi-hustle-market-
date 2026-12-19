@@ -110,6 +110,80 @@ function toggleMenu(){
 }
 </script>
 <!-- END ADD ONLY -->
+  <!-- ADD ONLY - INFO PAGES FOR MENU - DO NOT DELETE ANYTHING -->
+<style>
+.info-page{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#111;z-index:300;overflow-y:auto;padding:20px}
+.info-page h2{color:#FF6B00;font-size:28px;margin-top:10px}
+.info-page p,.info-page li{color:#ddd;font-size:16px;line-height:1.6}
+.info-page .box{background:#1a1a1a;border:1px solid #333;padding:16px;border-radius:15px;margin:12px 0}
+.info-page .box b{color:#FFD166}
+.info-close{background:#FF6B00;color:#fff;border:0;padding:12px 20px;border-radius:20px;font-weight:900;font-size:16px}
+.info-btn{background:#25D366;color:#fff;text-decoration:none;padding:14px;display:block;text-align:center;border-radius:25px;font-weight:900;margin-top:15px}
+</style>
+
+<!-- FEATURES PAGE -->
+<div class="info-page" id="page-features">
+<button class="info-close" onclick="closePage()">← Back</button>
+<h2>⚡ Features</h2>
+<p>Everything your hustle needs, in one place. No tech skills needed!</p>
+<div class="box"><b>🛍️ Products</b><br>Add products with photos & prices. Your store, your rules.</div>
+<div class="box"><b>📦 Orders</b><br>Customer orders on WhatsApp, you get it instantly. Track what was ordered, what is paid, what to deliver.</div>
+<div class="box"><b>💳 Payments</b><br>Cash, EFT, Cash on Delivery. Card coming soon. You always get your money.</div>
+<div class="box"><b>👥 Customer Accounts</b><br>Customers come back because they know & trust your store.</div>
+<div class="box"><b>🔍 Search + Categories</b><br>Customers find you fast - by Bakery, Sneakers, Phones, Food, Beauty.</div>
+<div class="box"><b>❤️ Favourites + 🛒 Cart</b><br>Customers save what they love, add to cart, checkout in one tap.</div>
+<div class="box"><b>🚚 Delivery / Collect</b><br>Delivery R30 in Kasi, or Collect FREE. You choose.</div>
+<a class="info-btn" href="https://wa.me/27620434785?text=Hi!%20I%20want%20my%20store!">Create My Store - FREE →</a>
+</div>
+
+<!-- PRICING PAGE -->
+<div class="info-page" id="page-pricing">
+<button class="info-close" onclick="closePage()">← Back</button>
+<h2>💰 Pricing - Simple & Fair</h2>
+<div class="box"><b>🆓 STARTER - FREE</b><br>• 1 Product FREE<br>• WhatsApp Orders<br>• Appear in Marketplace<br>• No card required<br><b>Price: R0 - Forever for first product!</b></div>
+<div class="box"><b>🔥 HUSTLER - R99 / month</b><br>• Up to 10 Products<br>• Spotlight on Homepage<br>• Priority Support<br>• Share your own store link<br><b>Price: R99 / month. Cancel anytime.</b></div>
+<div class="box"><b>👑 KASI KING - R199 / month</b><br>• Unlimited Products<br>• Top of Marketplace<br>• Featured on Status + Facebook<br>• Help with photos & posters<br><b>Price: R199 / month. Cancel anytime.</b></div>
+<p>For BUYERS: Shopping is ALWAYS FREE! You only pay the seller for the product + Delivery R30 or Collect FREE.</p>
+<a class="info-btn" href="https://wa.me/27620434785?text=Hi!%20I%20want%20STARTER%20FREE!">Start FREE →</a>
+</div>
+
+<!-- SPOTLIGHT PAGE -->
+<div class="info-page" id="page-spotlight">
+<button class="info-close" onclick="closePage()">← Back</button>
+<h2>⭐ Spotlight Seller</h2>
+<div class="box"><b>🎂 Tsweli - All Thingz Glorified Bakery</b><br>📍 Olifantsfontein, Clayville East<br>Birthday, Graduation, Baby Shower Cakes<br>From R750 - Made with love!<br>⭐ 5-Star Seller This Week!</div>
+<div class="box"><b>🌶️ Vuvu - Vuvu Achaar Delight</b><br>1KG Achaar - R70 - The BIG Last Batch!<br>Delivery available in Kasi.</div>
+<p>Want to be Spotlight next week? Sell 5+ orders, get good reviews, we feature YOU!</p>
+<a class="info-btn" href="https://wa.me/27620434785?text=Hi!%20I%20want%20to%20be%20Spotlight!">I Want To Be Spotlight!</a>
+</div>
+
+<!-- SUPPORT + CONTACT PAGE -->
+<div class="info-page" id="page-support">
+<button class="info-close" onclick="closePage()">← Back</button>
+<h2>🛟 Support & Contact</h2>
+<div class="box"><b>How to Order?</b><br>1. Find product 2. Tap Buy on WhatsApp 3. Pay Cash / EFT / Cash on Delivery 4. Collect or Delivery</div>
+<div class="box"><b>How to Sell?</b><br>Tap Start Selling FREE, send photo + price + location on WhatsApp, we add you in 2 minutes!</div>
+<div class="box"><b>How to Pay?</b><br>Buyers pay seller direct - Cash, EFT, or Cash on Delivery. We never hold your money.</div>
+<div class="box"><b>Delivery?</b><br>Delivery R30 in Kasi area, Collect FREE. Talk to seller on WhatsApp to arrange.</div>
+<div class="box"><b>📞 Contact Mutele - Founder</b><br>WhatsApp: 062 043 4785<br>We reply fast - usually in minutes!<br>Location: Kasi - Polokwane / Soweto / Clayville</div>
+<a class="info-btn" href="https://wa.me/27620434785?text=Hi!%20I%20need%20help%20on%20Kasi%20Hustle!">Chat on WhatsApp →</a>
+</div>
+
+<script>
+function openPage(id){document.querySelectorAll('.info-page').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';window.scrollTo(0,0);}
+function closePage(){document.querySelectorAll('.info-page').forEach(p=>p.style.display='none');}
+// Connect menu links to pages - ADD ONLY, does not change menu design
+setTimeout(()=>{
+  let links=document.querySelectorAll('.menu-panel a');
+  links.forEach(a=>{
+    if(a.innerText.includes('Features')){a.onclick=(e)=>{e.preventDefault();toggleMenu();openPage('page-features');};}
+    if(a.innerText.includes('Pricing')){a.onclick=(e)=>{e.preventDefault();toggleMenu();openPage('page-pricing');};}
+    if(a.innerText.includes('Spotlight')){a.onclick=(e)=>{e.preventDefault();toggleMenu();openPage('page-spotlight');};}
+    if(a.innerText.includes('Support')||a.innerText.includes('Contact')){a.onclick=(e)=>{e.preventDefault();toggleMenu();openPage('page-support');};}
+  });
+},1000);
+</script>
+<!-- END ADD ONLY -->
 </body></html>
 <!-- ADD ONLY - FAVOURITES + DELIVERY - DO NOT DELETE ANYTHING ABOVE -->
 <style>
