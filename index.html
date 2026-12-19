@@ -2,69 +2,31 @@
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kasi Hustle Market</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#111;color:#fff}
-header{background:#000;padding:18px;text-align:center;border-bottom:3px solid #FF9D00}
-header h1{margin:0;font-size:28px}header h1 span{color:#FF9D00}header p{color:#ccc;margin:5px 0 0}
-.search{padding:15px}.search input{width:100%;padding:14px;border-radius:25px;border:none;font-size:16px}
-.badge{background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;display:inline-block;font-weight:bold;margin:10px 15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 15px 20px}
-.card{background:#1e1e1e;border-radius:16px;overflow:hidden;border:1px solid #333}
-.card .img{height:130px;display:flex;align-items:center;justify-content:center;font-size:55px;background:linear-gradient(135deg,#FF9D00,#FF5722)}
-.card.pink .img{background:linear-gradient(135deg,#FF6B9D,#C2185B)}
-.card.green .img{background:linear-gradient(135deg,#25D366,#128C7E)}
-.card.purple .img{background:linear-gradient(135deg,#9C27B0,#673AB7)}
-.card.blue .img{background:linear-gradient(135deg,#2196F3,#0D47A1)}
-.card.brown .img{background:linear-gradient(135deg,#795548,#3E2723)}
-.card-body{padding:12px}.card-body h3{margin:0 0 5px;font-size:16px}.card-body p{margin:3px 0;color:#ccc;font-size:13px}
-.price{color:#FF9D00;font-weight:bold;font-size:18px!important}.card-body a{text-decoration:none}
-.btn{background:#25D366;color:#fff;border:none;padding:11px;width:100%;border-radius:10px;font-weight:bold;font-size:15px;margin-top:8px;cursor:pointer}
-.sell{background:#FF9D00;color:#000;padding:18px;text-align:center;margin:0 15px 20px;border-radius:16px}
-.sell h2{margin:0}.sell p{margin:8px 0}.sell button{background:#000;color:#fff;border:none;padding:12px 20px;border-radius:25px;font-weight:bold;font-size:16px}
-footer{text-align:center;color:#888;padding:20px;font-size:13px}
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial;background:#FFF8F0;color:#222}
+header{background:#111;padding:22px 15px;text-align:center}
+header h1{margin:0;font-size:30px;color:#fff}header h1 span{color:#FF9D00}
+header p{color:#FFD166;margin:6px 0 0;font-size:14px}
+.search{padding:15px}.search input{width:100%;padding:15px;border-radius:30px;border:1px solid #ddd;font-size:16px;background:#fff;box-shadow:0 2px 10px #0001}
+.badge{background:#FF2D55;color:#fff;padding:8px 16px;border-radius:20px;display:inline-block;font-weight:bold;margin:0 15px 15px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 15px 20px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px #0002}
+.card img{width:100%;height:150px;object-fit:cover;display:block;background:#FFE8D6}
+.card-body{padding:13px}.card-body h3{margin:0 0 4px;font-size:16px;color:#111}.card-body p{margin:3px 0;color:#666;font-size:13px;line-height:1.4}
+.price{color:#E65100!important;font-weight:900!important;font-size:20px!important;margin-top:6px!important}
+.btn{background:#25D366;color:#fff;border:none;padding:12px;width:100%;border-radius:12px;font-weight:bold;font-size:15px;margin-top:10px}
+.sell{background:linear-gradient(135deg,#FF9D00,#FF5722);color:#fff;padding:22px;text-align:center;margin:0 15px 20px;border-radius:20px}
+.sell h2{margin:0;font-size:22px}.sell p{margin:10px 0}.sell button{background:#fff;color:#E65100;border:none;padding:13px 22px;border-radius:25px;font-weight:900;font-size:16px}
+footer{text-align:center;color:#999;padding:20px;font-size:13px}
 </style></head><body>
 <header><h1>KASI HUSTLE <span>MARKET</span> 🔥</h1><p>Buy & Sell in the Kasi - FREE!</p></header>
-<div class="search"><input id="search" onkeyup="filter()" placeholder="🔍 Search Kota, Cakes, Braids, Chisanyama..."></div>
+<div class="search"><input placeholder="🔍 Search Kota, Cakes, Braids..."></div>
 <span class="badge">✨ NEW: Bakery Now Live!</span>
-
-<div class="grid" id="grid">
-<!-- TSWELI - NEW -->
-<div class="card pink"><div class="img">🎂</div><div class="card-body">
-<h3>All Thingz Glorified Bakery</h3><p>By Tsweli - Birthday, Graduation, Baby Shower Cakes</p><p>📍 Olifantsfontein, Clayville East</p><p class="price">Cakes From R750</p>
-<a href="https://wa.me/27620434785?text=Hi%20Tsweli!%20I%20saw%20your%20cakes%20on%20Kasi%20Hustle%20Market.%20I%20want%20to%20order%20a%20cake!"><button class="btn">Order on WhatsApp</button></a>
-</div></div>
-
-<!-- VUVU -->
-<div class="card brown"><div class="img">🌶️</div><div class="card-body">
-<h3>Vuvu Achaar Delight</h3><p>The BIG Last Batch - 1KG</p><p>📍 Kasi - Delivery Available</p><p class="price">R70</p>
-<a href="https://wa.me/27671538775?text=Hi%20Vuvu!%20I%20want%20to%20order%20your%20Achaar%201KG%20R70%20from%20Kasi%20Hustle!"><button class="btn">Order on WhatsApp</button></a>
-</div></div>
-
-<!-- KOTA -->
-<div class="card"><div class="img">🍔</div><div class="card-body">
-<h3>Five Star Kota King</h3><p>Full Kota + Chips + Cheese + Polony</p><p>📍 Soweto</p><p class="price">R35</p>
-<a href="https://wa.me/27620434785?text=Hi!%20I%20want%20to%20order%20a%20Kota%20R35"><button class="btn">Order on WhatsApp</button></a>
-</div></div>
-
-<!-- CHISANYAMA -->
-<div class="card"><div class="img">🔥</div><div class="card-body">
-<h3>Chisanyama King</h3><p>Chisanyama + Pap + Chakalaka</p><p>📍 Umlazi</p><p class="price">R80</p>
-<a href="https://wa.me/27620434785?text=Hi!%20I%20want%20Chisanyama%20R80"><button class="btn">Order on WhatsApp</button></a>
-</div></div>
-
-<!-- SALON -->
-<div class="card purple"><div class="img">💅</div><div class="card-body">
-<h3>Glam Braids Salon</h3><p>Knotless Braids, Nails, Wig Install</p><p>📍 Maboneng</p><p class="price">Braids R250</p>
-<a href="https://wa.me/27620434785?text=Hi!%20I%20want%20to%20book%20Braids%20R250"><button class="btn">Order on WhatsApp</button></a>
-</div></div>
-
-<!-- SNEAKERS -->
-<div class="card blue"><div class="img">👟</div><div class="card-body">
-<h3>Kasi Kicks</h3><p>Sneakers - All Sizes, New Stock</p><p>📍 Polokwane</p><p class="price">From R450</p>
-<a href="https://wa.me/27620434785?text=Hi!%20I%20want%20sneakers"><button class="btn">Order on WhatsApp</button></a>
-</div></div>
+<div class="grid">
+<div class="card"><img src="tsweli.jpg"><div class="card-body"><h3>All Thingz Glorified Bakery</h3><p>By Tsweli - Birthday, Graduation, Baby Shower Cakes</p><p>📍 Olifantsfontein, Clayville East</p><p class="price">Cakes From R750</p><a href="https://wa.me/27620434785?text=Hi%20Tsweli!%20I%20want%20to%20order%20a%20cake!"><button class="btn">Order on WhatsApp</button></a></div></div>
+<div class="card"><img src="vuvu.jpg"><div class="card-body"><h3>Vuvu Achaar Delight</h3><p>The BIG Last Batch - 1KG</p><p>📍 Kasi - Delivery Available</p><p class="price">R70</p><a href="https://wa.me/27671538775?text=Hi%20Vuvu!%20I%20want%20Achaar%201KG%20R70!"><button class="btn">Order on WhatsApp</button></a></div></div>
+<div class="card"><img src="kota.jpg"><div class="card-body"><h3>Five Star Kota King</h3><p>Full Kota + Chips + Cheese + Polony</p><p>📍 Soweto</p><p class="price">R35</p><a href="https://wa.me/27620434785?text=Hi!%20I%20want%20Kota%20R35"><button class="btn">Order on WhatsApp</button></a></div></div>
+<div class="card"><img src="chisanyama.jpg"><div class="card-body"><h3>Chisanyama King</h3><p>Chisanyama + Pap + Chakalaka</p><p>📍 Umlazi</p><p class="price">R80</p><a href="https://wa.me/27620434785?text=Hi!%20I%20want%20Chisanyama%20R80"><button class="btn">Order on WhatsApp</button></a></div></div>
 </div>
-
-<div class="sell"><h2>📢 SELL FOR FREE!</h2><p>First Product FREE! No fees, just WhatsApp orders.</p><button onclick="alert('WhatsApp Mutele to become a seller!')">+ BECOME A SELLER</button></div>
+<div class="sell"><h2>📢 SELL FOR FREE!</h2><p>First Product FREE! No fees, just WhatsApp orders.</p><button>+ BECOME A SELLER</button></div>
 <footer>Kasi Hustle Market © 2026 • Made in the Kasi, for the Kasi 👑</footer>
-<script>function filter(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'':'none'})}</script>
 </body></html>
